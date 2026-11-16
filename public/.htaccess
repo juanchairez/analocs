@@ -1,0 +1,25 @@
+# GoDaddy / Apache SPA & Standalone JSON Database Configuration
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Serve existing files and assets directly (including /datos_4d.json, /textures/*, /assets/*)
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Route all SPA paths to index.html
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(json|json\.gz)$">
+    Header set Access-Control-Allow-Origin "*"
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+AddType application/json .json
+AddType application/gzip .gz
+AddType application/javascript .js .mjs
+AddType text/css .css
