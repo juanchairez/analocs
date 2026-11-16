@@ -4,7 +4,7 @@
 
 # analocs
 
-This contains everything you need to run your app locally.
+This contains everything you need to run the app locally.
 
 ## Run Locally
 
@@ -32,8 +32,6 @@ series, so that field remains unavailable and is excluded from Mars scoring.
 If the NASA export fails to load, the app labels its local catalog as a built-in
 reference, not as the connected NASA dataset.
 
-To refresh the bundled data, run `python ../data/conectar_web_db.py` from this
-directory, copy `../data/NASA/datos_4d.json` to `public/datos_4d.json`, update
 `scripts/nasa-dataset.sha256` with its SHA-256, then run `npm run validate:data`.
 Deploy the contents of `dist/` to a static web host.
 
