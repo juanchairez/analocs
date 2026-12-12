@@ -66,12 +66,13 @@ const BORDERS_SVG_PATH = geoPathMercator(BORDERS_GEO) ?? '';
 const GRATICULE_SVG_PATH = geoPathMercator(GRATICULE_GEO) ?? '';
 const EQUATOR_SVG_PATH = geoPathMercator(EQUATOR_GEO) ?? '';
 
-// Scientific similarity field: cyan through blue to green at peak compatibility.
-const D3_SCIENTIFIC_INTERPOLATOR = d3.interpolateRgbBasis([
-  '#E4F7FB',
-  '#007B83',
-  '#1A73E8',
-  '#137333',
+// Calibrated D3 Salmon-to-Lilac perceptual interpolator
+const D3_LILAC_SALMON_INTERPOLATOR = d3.interpolateRgbBasis([
+  '#FA8072',
+  '#E6A4B4',
+  '#C4B5FD',
+  '#8B5CF6',
+  '#5B21B6',
 ]);
 
 function haversineKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
@@ -273,7 +274,7 @@ export const EarthGlobalMap: React.FC<EarthGlobalMapProps> = ({
 
     const rawContours = kde(projectedRegions);
     const maxVal = d3.max(rawContours, (c) => c.value) ?? 1e-6;
-    const colorScale = d3.scaleSequential(D3_SCIENTIFIC_INTERPOLATOR).domain([0, maxVal]);
+    const colorScale = d3.scaleSequential(D3_LILAC_SALMON_INTERPOLATOR).domain([0, maxVal]);
 
     const paths = rawContours
       .map((c) => ({
@@ -633,7 +634,7 @@ export const EarthGlobalMap: React.FC<EarthGlobalMapProps> = ({
                       {meets ? (
                         <circle
                           r={isHovered ? 5.6 : denseDataset ? 2.8 : 4.2}
-                          fill="#137333"
+                          fill="#7c3aed"
                           stroke="#ffffff"
                           strokeWidth={denseDataset ? 0.9 : 1.4}
                         />
@@ -643,7 +644,7 @@ export const EarthGlobalMap: React.FC<EarthGlobalMapProps> = ({
                           transform={
                             isHovered ? 'scale(1.22)' : denseDataset ? 'scale(0.65)' : 'scale(0.95)'
                           }
-                          fill="#B06000"
+                          fill="#e85d4f"
                           stroke="#ffffff"
                           strokeWidth={denseDataset ? 0.8 : 1.2}
                         />
@@ -710,7 +711,7 @@ export const EarthGlobalMap: React.FC<EarthGlobalMapProps> = ({
                     {meets ? (
                       <>
                         <circle r={7.2} fill="#0f172a" stroke="#ffffff" strokeWidth={2.2} />
-                        <circle r={4.2} fill="#137333" />
+                        <circle r={4.2} fill="#c4b5fd" />
                       </>
                     ) : (
                       <>
@@ -720,7 +721,7 @@ export const EarthGlobalMap: React.FC<EarthGlobalMapProps> = ({
                           stroke="#ffffff"
                           strokeWidth={2.0}
                         />
-                        <polygon points="0,-4.8 4.4,3.4 -4.4,3.4" fill="#B06000" />
+                        <polygon points="0,-4.8 4.4,3.4 -4.4,3.4" fill="#fa8072" />
                       </>
                     )}
 
@@ -763,7 +764,7 @@ export const EarthGlobalMap: React.FC<EarthGlobalMapProps> = ({
               className="h-2.5 w-36 rounded-sm border border-slate-300"
               style={{
                 background:
-                  'linear-gradient(90deg, #E4F7FB 0%, #007B83 35%, #1A73E8 70%, #137333 100%)',
+                  'linear-gradient(90deg, rgba(250,128,114,0.45) 0%, #E6A4B4 30%, #C4B5FD 55%, #8B5CF6 80%, #5B21B6 100%)',
               }}
               aria-hidden="true"
             />
@@ -785,10 +786,10 @@ export const EarthGlobalMap: React.FC<EarthGlobalMapProps> = ({
         )}
 
         <div className="flex items-center gap-3">
-          <span className="inline-flex items-center gap-1 text-[#137333] font-medium">
+          <span className="inline-flex items-center gap-1 text-violet-700 font-medium">
             <span>●</span> Meets Thresholds
           </span>
-          <span className="inline-flex items-center gap-1 text-[#B06000] font-medium">
+          <span className="inline-flex items-center gap-1 text-[#c84336] font-medium">
             <span>▲</span> Below Threshold
           </span>
         </div>
@@ -808,8 +809,8 @@ export const EarthGlobalMap: React.FC<EarthGlobalMapProps> = ({
             <span
               className={
                 activeHovered.status === 'meets'
-                  ? 'text-[#137333] font-semibold'
-                  : 'text-[#B06000] font-semibold'
+                  ? 'text-violet-700 font-semibold'
+                  : 'text-[#c84336] font-semibold'
               }
             >
               {activeHovered.status === 'meets' ? '● Meets Thresholds' : '▲ Below Threshold'} ·{' '}

@@ -57,11 +57,11 @@ export const RadarComparisonChart: React.FC<RadarComparisonChartProps> = ({
         </div>
         <div className="flex items-center gap-4 text-xs text-slate-600 font-mono">
           <span className="inline-flex items-center gap-1.5">
-            <span className="inline-block h-2.5 w-2.5 bg-[#E8F0FE] border border-[#1A73E8]" />
+            <span className="inline-block h-2.5 w-2.5 bg-violet-500/15 border border-violet-600" />
             Similarity (%)
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="inline-block h-0.5 w-3.5 border-t-2 border-dashed border-[#007B83]" />
+            <span className="inline-block h-0.5 w-3.5 border-t-2 border-dashed border-[#e85d4f]" />
             Min Threshold (%)
           </span>
         </div>
@@ -127,7 +127,7 @@ export const RadarComparisonChart: React.FC<RadarComparisonChartProps> = ({
                     y={labelPos.y + 3}
                     textAnchor={anchor}
                     className={`text-[10px] font-mono ${
-                      ev.passesThreshold ? 'fill-slate-700 font-medium' : 'fill-[#B06000] font-semibold'
+                      ev.passesThreshold ? 'fill-slate-700 font-medium' : 'fill-[#c84336] font-semibold'
                     }`}
                   >
                     {ev.shortLabel}
@@ -139,8 +139,8 @@ export const RadarComparisonChart: React.FC<RadarComparisonChartProps> = ({
             {/* Threshold Boundary Polygon */}
             <polygon
               points={thresholdPts}
-              fill="rgba(0, 123, 131, 0.08)"
-              stroke="#007B83"
+              fill="rgba(250, 128, 114, 0.08)"
+              stroke="#e85d4f"
               strokeWidth={1.6}
               strokeDasharray="4 3"
             />
@@ -148,8 +148,8 @@ export const RadarComparisonChart: React.FC<RadarComparisonChartProps> = ({
             {/* Computed Similarity Polygon */}
             <polygon
               points={similarityPts}
-              fill="rgba(26, 115, 232, 0.18)"
-              stroke="#1A73E8"
+              fill="rgba(139, 92, 246, 0.22)"
+              stroke="#7c3aed"
               strokeWidth={2}
             />
 
@@ -163,7 +163,7 @@ export const RadarComparisonChart: React.FC<RadarComparisonChartProps> = ({
                     cx={pt.x}
                     cy={pt.y}
                     r={isHovered ? 5.5 : 3.8}
-                    fill={ev.passesThreshold ? '#137333' : '#B06000'}
+                    fill={ev.passesThreshold ? '#7c3aed' : '#e85d4f'}
                     stroke="#ffffff"
                     strokeWidth={1.5}
                   />
@@ -191,7 +191,7 @@ export const RadarComparisonChart: React.FC<RadarComparisonChartProps> = ({
             <span className="text-slate-600">
               Earth: {hovered.earthValue} {hovered.unit} · Target: {hovered.targetValue} {hovered.unit}
             </span>
-            <span className={hovered.passesThreshold ? 'text-[#137333] font-semibold' : 'text-[#B06000] font-semibold'}>
+            <span className={hovered.passesThreshold ? 'text-violet-700 font-semibold' : 'text-[#c84336] font-semibold'}>
               Sim {hovered.similarityPct.toFixed(1)}% (Min {hovered.minThresholdPct}%)
             </span>
           </>

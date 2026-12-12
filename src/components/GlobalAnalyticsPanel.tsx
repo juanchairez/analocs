@@ -389,8 +389,8 @@ export const GlobalAnalyticsPanel: React.FC<GlobalAnalyticsPanelProps> = ({
                 <span
                   className={
                     hoveredCell.passes
-                      ? 'font-semibold text-[#137333]'
-                      : 'font-semibold text-[#B06000]'
+                      ? 'font-semibold text-violet-700'
+                      : 'font-semibold text-[#c84336]'
                   }
                 >
                   {hoveredCell.similarityPct.toFixed(1)}% ·{' '}
@@ -411,7 +411,7 @@ export const GlobalAnalyticsPanel: React.FC<GlobalAnalyticsPanelProps> = ({
         <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-3">
           <div>
             <div className="flex items-center gap-1.5">
-              <BarChart3 className="h-4 w-4 text-[#007B83]" />
+              <BarChart3 className="h-4 w-4 text-[#e85d4f]" />
               <h3 className="text-sm font-semibold text-slate-900">
                 Threshold Bottleneck &amp; Variable Sensitivity
               </h3>
@@ -440,7 +440,7 @@ export const GlobalAnalyticsPanel: React.FC<GlobalAnalyticsPanelProps> = ({
                       </span>
                       <span
                         className={`font-semibold ${
-                          isStrict ? 'text-[#B06000]' : 'text-[#137333]'
+                          isStrict ? 'text-[#c84336]' : 'text-violet-700'
                         }`}
                       >
                         {vd.passCount}/{evaluatedRegions.length} ({passRatio.toFixed(0)}%)
@@ -450,7 +450,7 @@ export const GlobalAnalyticsPanel: React.FC<GlobalAnalyticsPanelProps> = ({
                   <div className="relative h-2 w-full overflow-hidden rounded-sm bg-slate-100 border border-slate-200">
                     <div
                       className={`h-full transition-all duration-150 ${
-                        isStrict ? 'bg-[#B06000]' : 'bg-[#137333]'
+                        isStrict ? 'bg-[#fa8072]' : 'bg-violet-600'
                       }`}
                       style={{ width: `${passRatio}%` }}
                     />
@@ -662,7 +662,7 @@ export const GlobalAnalyticsPanel: React.FC<GlobalAnalyticsPanelProps> = ({
                     {meets ? (
                       <circle
                         r={isSelected || isHovered ? 5.2 : 3.8}
-                        fill="#137333"
+                        fill="#7c3aed"
                         fillOpacity={0.88}
                         stroke="#ffffff"
                         strokeWidth={1.2}
@@ -671,7 +671,7 @@ export const GlobalAnalyticsPanel: React.FC<GlobalAnalyticsPanelProps> = ({
                       <polygon
                         points="0,-4.6 4.2,3.5 -4.2,3.5"
                         transform={isSelected || isHovered ? 'scale(1.22)' : 'scale(0.95)'}
-                        fill="#B06000"
+                        fill="#e85d4f"
                         fillOpacity={0.88}
                         stroke="#ffffff"
                         strokeWidth={1}
@@ -696,8 +696,8 @@ export const GlobalAnalyticsPanel: React.FC<GlobalAnalyticsPanelProps> = ({
                 <span
                   className={
                     hoveredScatter.item.status === 'meets'
-                      ? 'font-semibold text-[#137333]'
-                      : 'font-semibold text-[#B06000]'
+                      ? 'font-semibold text-violet-700'
+                      : 'font-semibold text-[#c84336]'
                   }
                 >
                   {hoveredScatter.item.bestWindow.weightedSimilarityPct.toFixed(1)}%
@@ -767,7 +767,7 @@ export const GlobalAnalyticsPanel: React.FC<GlobalAnalyticsPanelProps> = ({
                   <div className="font-mono text-[11px] tabular-nums shrink-0 flex items-center gap-2">
                     <span
                       className={
-                        g.passing > 0 ? 'font-semibold text-[#137333]' : 'text-[#B06000]'
+                        g.passing > 0 ? 'font-semibold text-violet-700' : 'text-[#c84336]'
                       }
                     >
                       {g.passing}/{g.total} pass

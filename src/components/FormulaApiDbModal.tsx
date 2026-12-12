@@ -334,7 +334,7 @@ export const FormulaApiDbModal: React.FC<FormulaApiDbModalProps> = ({
           <section className="space-y-2">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5">
-                <Code2 className="h-4 w-4 text-[#007B83]" />
+                <Code2 className="h-4 w-4 text-[#e85d4f]" />
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">
                   Live API JSON Contract &amp; window.TerraAnalogEngine
                 </h3>

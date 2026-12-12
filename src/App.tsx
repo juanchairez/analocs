@@ -428,22 +428,22 @@ export default function App() {
     : databaseLoadWarning ?? dbStatus.label;
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA] text-[#202124]">
-      <header className="sticky top-0 z-40 flex h-14 items-center justify-between gap-4 border-b border-[#DADCE0] bg-white px-4 md:px-6">
+    <div className="min-h-screen bg-[#F8FAFC] text-slate-900">
+      <header className="sticky top-0 z-40 flex h-14 items-center justify-between gap-4 border-b border-slate-200 bg-white px-4 md:px-6">
         <button
           type="button"
           onClick={() => setStage('select-body')}
-          className="shrink-0 cursor-pointer whitespace-nowrap text-lg font-bold tracking-tight text-[#202124]"
+          className="shrink-0 cursor-pointer whitespace-nowrap text-lg font-bold tracking-tight text-slate-900"
         >
           analocs
         </button>
 
-        <nav className="hidden h-full items-center gap-5 text-xs font-medium text-[#5F6368] md:flex">
+        <nav className="hidden h-full items-center gap-5 text-xs font-medium text-slate-600 md:flex">
           <button
             type="button"
             onClick={() => setStage('select-body')}
-            className={`h-full shrink-0 cursor-pointer whitespace-nowrap border-b-2 transition-colors hover:text-[#202124] ${
-              stage === 'select-body' ? 'border-[#1A73E8] font-semibold text-[#1A73E8]' : 'border-transparent'
+            className={`h-full shrink-0 cursor-pointer whitespace-nowrap border-b-2 transition-colors hover:text-slate-900 ${
+              stage === 'select-body' ? 'border-violet-600 font-semibold text-violet-700' : 'border-transparent'
             }`}
           >
             Planetary View
@@ -451,8 +451,8 @@ export default function App() {
           <button
             type="button"
             onClick={() => setStage('explore-body')}
-            className={`h-full shrink-0 cursor-pointer whitespace-nowrap border-b-2 transition-colors hover:text-[#202124] ${
-              stage === 'explore-body' ? 'border-[#1A73E8] font-semibold text-[#1A73E8]' : 'border-transparent'
+            className={`h-full shrink-0 cursor-pointer whitespace-nowrap border-b-2 transition-colors hover:text-slate-900 ${
+              stage === 'explore-body' ? 'border-violet-600 font-semibold text-violet-700' : 'border-transparent'
             }`}
           >
             3D Locations
@@ -460,8 +460,8 @@ export default function App() {
           <button
             type="button"
             onClick={() => setStage('dashboard')}
-            className={`h-full shrink-0 cursor-pointer whitespace-nowrap border-b-2 transition-colors hover:text-[#202124] ${
-              stage === 'dashboard' ? 'border-[#1A73E8] font-semibold text-[#1A73E8]' : 'border-transparent'
+            className={`h-full shrink-0 cursor-pointer whitespace-nowrap border-b-2 transition-colors hover:text-slate-900 ${
+              stage === 'dashboard' ? 'border-violet-600 font-semibold text-violet-700' : 'border-transparent'
             }`}
           >
             Comparative Dashboard
@@ -469,8 +469,8 @@ export default function App() {
           <button
             type="button"
             onClick={() => setStage('database')}
-            className={`h-full shrink-0 cursor-pointer whitespace-nowrap border-b-2 transition-colors hover:text-[#202124] ${
-              stage === 'database' ? 'border-[#1A73E8] font-semibold text-[#1A73E8]' : 'border-transparent'
+            className={`h-full shrink-0 cursor-pointer whitespace-nowrap border-b-2 transition-colors hover:text-slate-900 ${
+              stage === 'database' ? 'border-violet-600 font-semibold text-violet-700' : 'border-transparent'
             }`}
           >
             Analog Database
@@ -483,7 +483,7 @@ export default function App() {
             aria-live="polite"
             aria-label={`${datasetCountsLabel} · ${datasetStatusLabel}`}
             title={datasetStatusLabel}
-            className="inline-flex items-center gap-1.5 rounded-md bg-[#F1F3F4] px-2.5 py-1.5 text-[10px] font-medium text-[#5F6368]"
+            className="inline-flex items-center gap-1.5 rounded-md bg-slate-100 px-2.5 py-1.5 text-[10px] font-medium text-slate-600"
           >
             <span
               aria-hidden="true"
@@ -502,7 +502,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => setImporterOpen(true)}
-            className="shrink-0 cursor-pointer whitespace-nowrap rounded-md border border-[#DADCE0] bg-white px-3 py-1.5 text-xs font-semibold text-[#1A73E8] transition-colors hover:bg-[#E8F0FE]"
+            className="shrink-0 cursor-pointer whitespace-nowrap rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-violet-700 transition-colors hover:bg-violet-50"
           >
             Import Dataset
           </button>
