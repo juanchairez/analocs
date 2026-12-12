@@ -58,7 +58,8 @@ export const FormulaApiDbModal: React.FC<FormulaApiDbModalProps> = ({
   onExportStandaloneBundle,
   onRestoreBuiltin,
 }) => {
-  const [endpointUrl, setEndpointUrl] = useState(dbStatus.endpointUrl ?? '/datos_4d.json');
+  const defaultDatasetUrl = `${import.meta.env.BASE_URL}${import.meta.env.PROD ? 'datos_4d.json.gz' : 'datos_4d.json'}`;
+  const [endpointUrl, setEndpointUrl] = useState(dbStatus.endpointUrl ?? defaultDatasetUrl);
   const [apiKey, setApiKey] = useState('');
   const [connecting, setConnecting] = useState(false);
   const [connectError, setConnectError] = useState<string | null>(null);

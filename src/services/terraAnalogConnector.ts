@@ -112,7 +112,7 @@ export async function connectDatabaseFromUrl(
     throw new Error(`HTTP ${response.status} while fetching ${cleanUrl}`);
   }
 
-  const rawText = await response.text();
+  const rawText = await readDatasetResponse(response);
   const parsedJson = JSON.parse(rawText);
 
   if (

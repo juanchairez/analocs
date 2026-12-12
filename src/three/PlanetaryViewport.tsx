@@ -33,6 +33,14 @@ const _upVec = new THREE.Vector3();
 const _camDir = new THREE.Vector3();
 const _quat = new THREE.Quaternion();
 
+const BASE_URL = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+function textureAssetUrl(filename: string): string {
+  return `${BASE_URL}textures/${filename}`;
+}
+
 function detectSoftwareWebGL(): boolean {
   try {
     const probeCanvas = document.createElement('canvas');
@@ -226,21 +234,26 @@ export const PlanetaryViewport: React.FC<PlanetaryViewportProps> = ({
     scene.add(skyDome);
 
     let loadedStarTex: THREE.Texture | null = null;
-    texLoader.load('/textures/nasa_starfield.jpg', (starTex) => {
-      if (disposed) {
-        starTex.dispose();
-        return;
-      }
-      starTex.colorSpace = THREE.SRGBColorSpace;
-      starTex.anisotropy = maxAniso;
-      starTex.minFilter = THREE.LinearMipmapLinearFilter;
-      starTex.magFilter = THREE.LinearFilter;
-      starTex.generateMipmaps = true;
-      loadedStarTex = starTex;
-      skyMat.map = starTex;
-      skyMat.needsUpdate = true;
-      skyDome.visible = true;
-    });
+    texLoader.load(
+      textureAssetUrl('nasa_starfield.jpg'),
+      (starTex) => {
+        if (disposed) {
+          starTex.dispose();
+          return;
+        }
+        starTex.colorSpace = THREE.SRGBColorSpace;
+        starTex.anisotropy = maxAniso;
+        starTex.minFilter = THREE.LinearMipmapLinearFilter;
+        starTex.magFilter = THREE.LinearFilter;
+        starTex.generateMipmaps = true;
+        loadedStarTex = starTex;
+        skyMat.map = starTex;
+        skyMat.needsUpdate = true;
+        skyDome.visible = true;
+      },
+      undefined,
+      (err) => console.warn('Failed to load starfield texture:', err),
+    );
 
     const planetGroup = new THREE.Group();
     scene.add(planetGroup);
@@ -265,12 +278,15 @@ export const PlanetaryViewport: React.FC<PlanetaryViewportProps> = ({
     const planetMesh = new THREE.Mesh(sphereGeo, planetMat);
     planetGroup.add(planetMesh);
 
-    const colorUrl =
-      body === 'moon' ? '/textures/moon_lroc_color.jpg' : '/textures/mars_viking_color.jpg';
-    const normalUrl =
-      body === 'moon' ? '/textures/moon_lola_normal.jpg' : '/textures/mars_mola_normal.jpg';
-    const demUrl =
-      body === 'moon' ? '/textures/moon_lola_dem.png' : '/textures/mars_mola_dem.png';
+    const colorUrl = textureAssetUrl(
+      body === 'moon' ? 'moon_lroc_color.jpg' : 'mars_viking_color.jpg',
+    );
+    const normalUrl = textureAssetUrl(
+      body === 'moon' ? 'moon_lola_normal.jpg' : 'mars_mola_normal.jpg',
+    );
+    const demUrl = textureAssetUrl(
+      body === 'moon' ? 'moon_lola_dem.png' : 'mars_mola_dem.png',
+    );
 
     let loadedColorTex: THREE.Texture | null = null;
     let loadedNormalTex: THREE.Texture | null = null;
