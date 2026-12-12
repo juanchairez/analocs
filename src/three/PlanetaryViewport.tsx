@@ -59,7 +59,7 @@ function detectSoftwareWebGL(): boolean {
 function createPinLabelTexture(text: string, isSelected: boolean): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d')!;
-  const font = '600 22px "IBM Plex Mono", ui-monospace, monospace';
+  const font = '600 22px "JetBrains Mono", ui-monospace, monospace';
   ctx.font = font;
   const textWidth = ctx.measureText(text).width;
   const padX = 16;
@@ -73,12 +73,12 @@ function createPinLabelTexture(text: string, isSelected: boolean): THREE.CanvasT
   ctx.roundRect(1, 1, w - 2, h - 2, 8);
   ctx.fill();
 
-  ctx.strokeStyle = isSelected ? '#fa8072' : 'rgba(196, 181, 253, 0.8)';
+  ctx.strokeStyle = isSelected ? '#1a73e8' : 'rgba(138, 180, 248, 0.8)';
   ctx.lineWidth = 2;
   ctx.stroke();
 
   ctx.font = font;
-  ctx.fillStyle = isSelected ? '#fecaca' : '#ede9fe';
+  ctx.fillStyle = isSelected ? '#d2e3fc' : '#e8f0fe';
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'center';
   ctx.fillText(text, w / 2, h / 2 + 1, w - padX);
@@ -746,28 +746,28 @@ export const PlanetaryViewport: React.FC<PlanetaryViewportProps> = ({
         }
 
         if (isSel) {
-          entry.headMat.color.set('#fa8072');
-          entry.headMat.emissive.set('#e85d4f');
+          entry.headMat.color.set('#1a73e8');
+          entry.headMat.emissive.set('#1a73e8');
           entry.headMat.emissiveIntensity = 0.85;
-          entry.ringMat.color.set('#fa8072');
+          entry.ringMat.color.set('#1a73e8');
           if (entry.outerRing) {
-            (entry.outerRing.material as THREE.MeshBasicMaterial).color.set('#fa8072');
+            (entry.outerRing.material as THREE.MeshBasicMaterial).color.set('#1a73e8');
           }
         } else if (isHov) {
-          entry.headMat.color.set('#ddd6fe');
-          entry.headMat.emissive.set('#8b5cf6');
+          entry.headMat.color.set('#d2e3fc');
+          entry.headMat.emissive.set('#4285f4');
           entry.headMat.emissiveIntensity = 0.7;
-          entry.ringMat.color.set('#ddd6fe');
+          entry.ringMat.color.set('#d2e3fc');
           if (entry.outerRing) {
-            (entry.outerRing.material as THREE.MeshBasicMaterial).color.set('#ddd6fe');
+            (entry.outerRing.material as THREE.MeshBasicMaterial).color.set('#d2e3fc');
           }
         } else {
-          entry.headMat.color.set('#c4b5fd');
-          entry.headMat.emissive.set('#7c3aed');
+          entry.headMat.color.set('#8ab4f8');
+          entry.headMat.emissive.set('#1a73e8');
           entry.headMat.emissiveIntensity = 0.42;
-          entry.ringMat.color.set('#a78bfa');
+          entry.ringMat.color.set('#669df6');
           if (entry.outerRing) {
-            (entry.outerRing.material as THREE.MeshBasicMaterial).color.set('#a78bfa');
+            (entry.outerRing.material as THREE.MeshBasicMaterial).color.set('#669df6');
           }
         }
 
@@ -849,7 +849,7 @@ export const PlanetaryViewport: React.FC<PlanetaryViewportProps> = ({
             className={`h-28 w-28 rounded-full border ${
               body === 'moon'
                 ? 'border-violet-400/50 bg-gradient-to-br from-slate-300 via-slate-500 to-slate-800'
-                : 'border-[#fa8072]/50 bg-gradient-to-br from-[#fa8072] via-rose-800 to-stone-900'
+                : 'border-[#B06000]/50 bg-gradient-to-br from-[#D97732] via-[#9A3412] to-stone-900'
             }`}
           />
           <p className="font-mono text-xs text-slate-400">

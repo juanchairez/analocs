@@ -228,8 +228,8 @@ export const DiurnalCycleChart: React.FC<DiurnalCycleChartProps> = ({
                 renderDaySpanRects(
                   season.seasonStartDay,
                   season.seasonEndDay,
-                  'rgba(139, 92, 246, 0.11)',
-                  'rgba(124, 58, 237, 0.35)',
+                  'rgba(26, 115, 232, 0.11)',
+                  'rgba(26, 115, 232, 0.35)',
                   `season-${season.seasonIndex}`,
                   true,
                 ),
@@ -237,8 +237,8 @@ export const DiurnalCycleChart: React.FC<DiurnalCycleChartProps> = ({
               {renderDaySpanRects(
                 windowMatch.earthStartDay,
                 windowMatch.earthEndDay,
-                'rgba(250, 128, 114, 0.22)',
-                '#e85d4f',
+                'rgba(0, 123, 131, 0.16)',
+                '#007B83',
                 'best-block',
                 false,
               )}
@@ -300,8 +300,8 @@ export const DiurnalCycleChart: React.FC<DiurnalCycleChartProps> = ({
               })}
 
           {/* Target & Earth curves */}
-          <path d={targetPath} fill="none" stroke="#e85d4f" strokeWidth={2} strokeDasharray="5 3" />
-          <path d={earthPath} fill="none" stroke="#7c3aed" strokeWidth={2.2} />
+          <path d={targetPath} fill="none" stroke="#007B83" strokeWidth={2} strokeDasharray="5 3" />
+          <path d={earthPath} fill="none" stroke="#1A73E8" strokeWidth={2.2} />
 
           {/* Hover Crosshair */}
           {hoverIdx !== null && (
@@ -320,7 +320,7 @@ export const DiurnalCycleChart: React.FC<DiurnalCycleChartProps> = ({
                 cx={xForIdx(hoverIdx)}
                 cy={yForVal(primarySeries[hoverIdx])}
                 r={4.5}
-                fill="#7c3aed"
+                fill="#1A73E8"
                 stroke="#ffffff"
                 strokeWidth={1.5}
               />
@@ -328,7 +328,7 @@ export const DiurnalCycleChart: React.FC<DiurnalCycleChartProps> = ({
                 cx={xForIdx(hoverIdx)}
                 cy={yForVal(secondarySeries[hoverIdx])}
                 r={4}
-                fill="#e85d4f"
+                fill="#007B83"
                 stroke="#ffffff"
                 strokeWidth={1.5}
               />
@@ -340,8 +340,8 @@ export const DiurnalCycleChart: React.FC<DiurnalCycleChartProps> = ({
             count <= 45 &&
             primarySeries.map((eVal, idx) => (
               <g key={`pt-${idx}`}>
-                <circle cx={xForIdx(idx)} cy={yForVal(eVal)} r={2.6} fill="#7c3aed" />
-                <circle cx={xForIdx(idx)} cy={yForVal(secondarySeries[idx])} r={2.3} fill="#e85d4f" />
+                <circle cx={xForIdx(idx)} cy={yForVal(eVal)} r={2.6} fill="#1A73E8" />
+                <circle cx={xForIdx(idx)} cy={yForVal(secondarySeries[idx])} r={2.3} fill="#007B83" />
               </g>
             ))}
 
@@ -368,21 +368,21 @@ export const DiurnalCycleChart: React.FC<DiurnalCycleChartProps> = ({
         <div className="mt-1 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 px-2 pt-2 text-xs font-mono tabular-nums">
           <div className="flex flex-wrap items-center gap-4">
             <span className="inline-flex items-center gap-1.5 text-slate-700">
-              <span className="inline-block h-0.5 w-4 bg-violet-600" />
+              <span className="inline-block h-0.5 w-4 bg-[#1A73E8]" />
               {earthRegion.name}
             </span>
             <span className="inline-flex items-center gap-1.5 text-slate-700">
-              <span className="inline-block h-0.5 w-4 border-t-2 border-dashed border-[#e85d4f]" />
+              <span className="inline-block h-0.5 w-4 border-t-2 border-dashed border-[#007B83]" />
               {targetSite.name} {isYearMode ? '(Window Target)' : ''}
             </span>
             {isYearMode && (
               <>
-                <span className="inline-flex items-center gap-1.5 text-violet-700">
-                  <span className="inline-block h-2.5 w-3 border border-violet-400 bg-violet-500/15" />
+                <span className="inline-flex items-center gap-1.5 text-[#1A73E8]">
+                  <span className="inline-block h-2.5 w-3 border border-[#1A73E8] bg-[#E8F0FE]" />
                   Compatible Seasons ({compatibleSeasons.length})
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-[#c84336]">
-                  <span className="inline-block h-2.5 w-3 border border-[#e85d4f] bg-[#fa8072]/25" />
+                <span className="inline-flex items-center gap-1.5 text-[#007B83]">
+                  <span className="inline-block h-2.5 w-3 border border-[#007B83] bg-[#E4F7FB]" />
                   Optimal {windowMatch.durationDays}d Block
                 </span>
               </>

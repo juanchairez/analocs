@@ -258,7 +258,7 @@ export const LocationExplorer: React.FC<LocationExplorerProps> = ({
                     >
                       <MapPin
                         className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
-                          isSelected ? 'text-[#e85d4f]' : 'text-slate-400'
+                          isSelected ? 'text-[#1A73E8]' : 'text-slate-400'
                         }`}
                       />
                       <div className="min-w-0 flex-1">

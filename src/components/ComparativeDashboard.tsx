@@ -10,11 +10,9 @@ import {
   Globe,
   Layers,
   Play,
-  Plus,
   RotateCcw,
   ShieldCheck,
   SlidersHorizontal,
-  Star,
   Upload,
 } from 'lucide-react';
 import {
@@ -342,7 +340,7 @@ export const ComparativeDashboard: React.FC<ComparativeDashboardProps> = ({
 
   const geoCategories = [
     { value: 'All', label: 'All Geo Categories' },
-    { value: 'DIRECT', label: '★ Direct Target Analogs Only' },
+    { value: 'DIRECT', label: 'Direct Target Analogs Only' },
     { value: 'Volcanic & Basaltic', label: 'Volcanic & Basaltic' },
     { value: 'Impact Structure', label: 'Impact Structure' },
     { value: 'Hyper-Arid & Evaporite', label: 'Hyper-Arid & Evaporite' },
@@ -353,14 +351,14 @@ export const ComparativeDashboard: React.FC<ComparativeDashboardProps> = ({
   const displayedRankedRegions = evaluatedRegions.slice(0, 150);
 
   return (
-    <div className="mx-auto flex w-full max-w-[1440px] flex-col lg:flex-row">
+    <div className="mx-auto flex w-full max-w-[1600px] flex-col lg:flex-row">
       {/* LEFT PARAMETER & REAL-TIME PRIORITY RAIL */}
-      <aside className="w-full shrink-0 border-b border-slate-200 bg-white lg:w-[385px] lg:border-r lg:border-b-0">
+      <aside className="w-full shrink-0 border-b border-slate-200 bg-white lg:w-[440px] lg:border-r lg:border-b-0">
         <div className="flex flex-col gap-5 p-4 md:p-5">
           {/* Step 1: Planetary Destination Switcher */}
           <section className="space-y-2.5 border-b border-slate-200 pb-4">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.05em] text-slate-500">
                 01. Planetary Destination
               </span>
               <button
@@ -395,10 +393,10 @@ export const ComparativeDashboard: React.FC<ComparativeDashboardProps> = ({
           </section>
 
           {/* Step 2: Target Landing Region */}
-          <section className="space-y-2 border-b border-slate-200 pb-4 font-pixel">
+          <section className="space-y-2 border-b border-slate-200 pb-4">
             <label
               htmlFor="target-site-select"
-              className="block font-pixel text-xs font-semibold uppercase tracking-wider text-slate-600"
+              className="block text-[11px] font-semibold uppercase tracking-[0.05em] text-slate-500"
             >
               02. Target Landing Region
             </label>
@@ -406,7 +404,7 @@ export const ComparativeDashboard: React.FC<ComparativeDashboardProps> = ({
               id="target-site-select"
               value={activeSite.id}
               onChange={(e) => onSelectSite(e.target.value)}
-              className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 font-pixel text-xs text-slate-900 focus:border-violet-600 focus:outline-none"
+              className="h-9 w-full rounded-md border border-slate-300 bg-white px-3 text-xs text-slate-900 focus:border-violet-600 focus:outline-none"
             >
               {bodySites.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -414,7 +412,7 @@ export const ComparativeDashboard: React.FC<ComparativeDashboardProps> = ({
                 </option>
               ))}
             </select>
-            <div className="font-pixel text-[11px] text-slate-600 tabular-nums space-y-0.5">
+            <div className="space-y-0.5 font-mono text-[11px] text-slate-600 tabular-nums">
               <div>
                 Coords: {activeSite.coordinatesLabel} · Elev: {activeSite.elevationM.toFixed(1)} m
               </div>
@@ -439,7 +437,7 @@ export const ComparativeDashboard: React.FC<ComparativeDashboardProps> = ({
           {/* Step 3: Arrival Date & Simulation Window (D Days) */}
           <section className="space-y-3 border-b border-slate-200 pb-4">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.05em] text-slate-500">
                 03. Arrival &amp; Simulation Window
               </span>
               <Calendar className="h-3.5 w-3.5 text-slate-400" />
@@ -458,7 +456,7 @@ export const ComparativeDashboard: React.FC<ComparativeDashboardProps> = ({
                   type="date"
                   value={arrivalDate}
                   onChange={(e) => handleArrivalDateChange(e.target.value)}
-                  className="w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-xs text-slate-900 tabular-nums focus:border-violet-600 focus:outline-none"
+                  className="h-9 w-full rounded border border-slate-300 bg-white px-2.5 font-mono text-xs text-slate-900 tabular-nums focus:border-violet-600 focus:outline-none"
                 />
               </div>
               <div>
@@ -479,7 +477,7 @@ export const ComparativeDashboard: React.FC<ComparativeDashboardProps> = ({
                       Math.max(1, Math.min(bodyInfo.cycleDays, Number(e.target.value) || 1)),
                     )
                   }
-                  className="w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-xs text-slate-900 tabular-nums focus:border-violet-600 focus:outline-none"
+                  className="h-9 w-full rounded border border-slate-300 bg-white px-2.5 font-mono text-xs text-slate-900 tabular-nums focus:border-violet-600 focus:outline-none"
                 />
               </div>
             </div>
@@ -528,7 +526,7 @@ export const ComparativeDashboard: React.FC<ComparativeDashboardProps> = ({
                 <label htmlFor="tolerance-slider" className="font-medium text-slate-700">
                   Window Day Tolerance
                 </label>
-                <span className="font-mono font-semibold text-[#c84336] tabular-nums">
+                <span className="font-mono font-semibold text-[#007B83] tabular-nums">
                   {windowTolerancePct}%
                 </span>
               </div>
@@ -545,7 +543,7 @@ export const ComparativeDashboard: React.FC<ComparativeDashboardProps> = ({
                     '--slider-pct': `${(((windowTolerancePct - 20) / (100 - 20)) * 100).toFixed(1)}%`,
                   } as React.CSSProperties
                 }
-                className="analocs-slider slider-salmon"
+                className="analocs-slider slider-teal"
               />
               <p className="text-[11px] text-slate-500">
                 Min % of Earth campaign days passing all enabled dynamic thresholds.
@@ -556,29 +554,76 @@ export const ComparativeDashboard: React.FC<ComparativeDashboardProps> = ({
               <div>
                 {bodyInfo.name} Window: Day {targetStartDay} to Day {targetEndDay} ({durationDays}d)
               </div>
-              <div className="text-violet-700 font-medium">{timeInfo.badgeText}</div>
+              <div className="font-medium text-[#007B83]">{timeInfo.badgeText}</div>
             </div>
           </section>
 
           {/* Step 4: Scalable Variable Priority & Threshold Controls */}
-          <section className="space-y-3">
+          <section className="space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                04. Weights &amp; Thresholds ({enabledVariables.length}/{activeVariables.length})
-              </span>
               <div className="flex items-center gap-2">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.05em] text-slate-500">
+                  04. Weights &amp; Thresholds
+                </span>
+                <span className="rounded-full bg-slate-100 px-2 py-0.5 font-mono text-[10px] font-medium text-slate-600 tabular-nums">
+                  {enabledVariables.length}/{activeVariables.length}
+                </span>
+              </div>
+              <div className="ml-auto flex flex-wrap items-center gap-1">
+                <div className="flex items-center rounded-md border border-slate-200 bg-slate-100 p-0.5">
+                  <button
+                    type="button"
+                    onClick={() => setSearchMode('basic')}
+                    aria-pressed={searchMode === 'basic'}
+                    className={`rounded px-2 py-1 text-[10px] font-semibold transition-colors cursor-pointer ${
+                      searchMode === 'basic'
+                        ? 'bg-white text-slate-900 shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    Basic
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSearchMode('advanced')}
+                    aria-pressed={searchMode === 'advanced'}
+                    className={`rounded px-2 py-1 text-[10px] font-semibold transition-colors cursor-pointer ${
+                      searchMode === 'advanced'
+                        ? 'bg-white text-slate-900 shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    Advanced
+                  </button>
+                </div>
+                <select
+                  aria-label="Apply a mission preset"
+                  defaultValue=""
+                  onChange={(e) => {
+                    const preset = MISSION_PRESETS.find((item) => item.id === e.target.value);
+                    if (preset) onChangeControls({ ...controls, ...preset.controls });
+                    e.target.value = '';
+                  }}
+                  className="h-8 max-w-[150px] rounded-md border border-slate-200 bg-white px-2 text-[10px] text-slate-700 focus:border-[#1A73E8] focus:outline-none"
+                >
+                  <option value="" disabled>Presets</option>
+                  {MISSION_PRESETS.map((preset) => (
+                    <option key={preset.id} value={preset.id} title={preset.summary}>
+                      {preset.name}
+                    </option>
+                  ))}
+                </select>
                 <button
                   type="button"
                   onClick={() => setShowAddVarForm((v) => !v)}
-                  className="inline-flex items-center gap-1 rounded border border-violet-300 bg-violet-50 px-2 py-0.5 text-[11px] font-semibold text-violet-800 hover:bg-violet-100 cursor-pointer"
+                  className="inline-flex h-8 items-center gap-1 rounded-md border border-slate-200 bg-white px-2 text-[10px] font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
                 >
-                  <Plus className="h-3 w-3" />
-                  Variable
+                  + Variable
                 </button>
                 <button
                   type="button"
                   onClick={onResetControls}
-                  className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-600 hover:text-slate-900 cursor-pointer"
+                  className="inline-flex h-8 items-center gap-1 rounded-md px-2 text-[10px] font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 cursor-pointer"
                 >
                   <RotateCcw className="h-3 w-3" />
                   Reset
@@ -650,47 +695,6 @@ export const ComparativeDashboard: React.FC<ComparativeDashboardProps> = ({
               </form>
             )}
 
-            {/* Basic (3 Categories) vs Advanced (Per Variable) Mode Switcher */}
-            <div className="flex items-center gap-1 rounded-md border border-slate-200 bg-slate-100 p-0.5">
-              <button
-                type="button"
-                onClick={() => setSearchMode('basic')}
-                className={`flex-1 rounded py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
-                  searchMode === 'basic'
-                    ? 'bg-white text-slate-900 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                Basic (3 Categories)
-              </button>
-              <button
-                type="button"
-                onClick={() => setSearchMode('advanced')}
-                className={`flex-1 rounded py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
-                  searchMode === 'advanced'
-                    ? 'bg-white text-slate-900 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                Advanced (Per Variable)
-              </button>
-            </div>
-
-            {/* Mission Presets */}
-            <div className="grid grid-cols-2 gap-1.5">
-              {MISSION_PRESETS.map((preset) => (
-                <button
-                  key={preset.id}
-                  type="button"
-                  onClick={() => onChangeControls({ ...controls, ...preset.controls })}
-                  className="rounded border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-left text-[11px] font-medium text-slate-700 transition-colors hover:border-violet-400 hover:bg-violet-50/50 hover:text-violet-900 cursor-pointer truncate"
-                  title={preset.summary}
-                >
-                  {preset.name}
-                </button>
-              ))}
-            </div>
-
             {searchMode === 'basic' ? (
               /* BASIC 3-CATEGORY CONTROLS */
               <div className="space-y-3 pt-1">
@@ -727,7 +731,7 @@ export const ComparativeDashboard: React.FC<ComparativeDashboardProps> = ({
                             onChange={(e) =>
                               handleGroupUpdate(grp.id, { enabled: e.target.checked })
                             }
-                            className="mt-0.5 h-3.5 w-3.5 accent-violet-600 cursor-pointer"
+                            className="mt-0.5 h-3.5 w-3.5 accent-[#1A73E8] cursor-pointer"
                           />
                           <div>
                             <div className="text-xs font-semibold text-slate-900">
@@ -767,7 +771,7 @@ export const ComparativeDashboard: React.FC<ComparativeDashboardProps> = ({
                       <div className="space-y-1">
                         <div className="flex justify-between text-[11px] text-slate-600">
                           <span>Group Min Threshold</span>
-                          <span className="font-mono text-[#c84336] tabular-nums">{avgThresh}%</span>
+                          <span className="font-mono text-[#007B83] tabular-nums">{avgThresh}%</span>
                         </div>
                         <input
                           type="range"
@@ -784,7 +788,7 @@ export const ComparativeDashboard: React.FC<ComparativeDashboardProps> = ({
                               '--slider-pct': `${((avgThresh / 95) * 100).toFixed(1)}%`,
                             } as React.CSSProperties
                           }
-                          className="analocs-slider slider-salmon"
+                          className="analocs-slider slider-teal"
                         />
                       </div>
                     </div>
@@ -794,30 +798,7 @@ export const ComparativeDashboard: React.FC<ComparativeDashboardProps> = ({
             ) : (
               /* ADVANCED PER-VARIABLE CONTROLS */
               <>
-                {/* Quick Group Enable/Disable Row */}
-                <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-mono">
-                  <span className="text-slate-400 uppercase mr-0.5">Enable:</span>
-                  {(
-                    [
-                      { id: 'all', label: 'All' },
-                      { id: 'topography', label: 'Topo Only' },
-                      { id: 'geology', label: 'Geo Only' },
-                      { id: 'dynamic', label: 'Dyn Only' },
-                    ] as const
-                  ).map((q) => (
-                    <button
-                      key={q.id}
-                      type="button"
-                      onClick={() => handleQuickEnablePreset(q.id)}
-                      className="rounded border border-slate-200 bg-white px-2 py-0.5 text-slate-600 hover:border-violet-400 hover:text-violet-800 cursor-pointer"
-                    >
-                      {q.label}
-                    </button>
-                  ))}
-                </div>
-
-                {/* Category Filter Tabs */}
-                <div className="flex items-center gap-1 rounded-md border border-slate-200 bg-slate-100 p-0.5">
+                <div className="flex items-center justify-between gap-2 border-b border-slate-200">
                   {(
                     [
                       { id: 'all', label: `All (${activeVariables.length})` },
@@ -830,19 +811,37 @@ export const ComparativeDashboard: React.FC<ComparativeDashboardProps> = ({
                       key={cat.id}
                       type="button"
                       onClick={() => setVarCategoryFilter(cat.id)}
-                      className={`flex-1 rounded py-1 text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                      className={`border-b-2 px-1 py-2 text-[10px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
                         varCategoryFilter === cat.id
-                          ? 'bg-white text-slate-900 shadow-xs'
-                          : 'text-slate-600 hover:text-slate-900'
+                          ? 'border-[#1A73E8] text-[#1A73E8]'
+                          : 'border-transparent text-slate-600 hover:text-slate-900'
                       }`}
                     >
                       {cat.label}
                     </button>
                   ))}
+                  <div className="ml-auto flex shrink-0 items-center gap-2 text-[10px]">
+                    <button
+                      type="button"
+                      onClick={() => handleQuickEnablePreset('all')}
+                      className="cursor-pointer whitespace-nowrap text-slate-600 hover:text-[#1A73E8]"
+                    >
+                      Enable all
+                    </button>
+                    <span className="text-slate-300">·</span>
+                    <button
+                      type="button"
+                      disabled={varCategoryFilter === 'all'}
+                      onClick={() => handleQuickEnablePreset(varCategoryFilter)}
+                      className="cursor-pointer whitespace-nowrap text-slate-600 hover:text-[#1A73E8] disabled:cursor-not-allowed disabled:text-slate-400"
+                    >
+                      Solo this category
+                    </button>
+                  </div>
                 </div>
 
                 {/* Individual Variable Sliders with Checkbox */}
-                <div className="space-y-3 pt-1">
+                <div className="space-y-2 pt-1">
                   {visibleVariables.map((v) => {
                     const ctrl = getControl(v);
                     const normPct =
@@ -854,88 +853,88 @@ export const ComparativeDashboard: React.FC<ComparativeDashboardProps> = ({
                     return (
                       <div
                         key={v.key}
-                        className={`rounded-lg border p-3 space-y-2 transition-opacity ${
+                        className={`rounded-lg border px-3 py-2.5 space-y-2 transition-opacity ${
                           ctrl.enabled
-                            ? 'border-slate-200 bg-slate-50/60'
-                            : 'border-slate-200 bg-slate-50/25 opacity-55'
+                            ? 'border-slate-200 bg-white'
+                            : 'border-slate-200 bg-slate-50 opacity-60'
                         }`}
                       >
                         <div className="flex items-baseline justify-between gap-2">
-                          <label className="flex items-start gap-2 min-w-0 cursor-pointer">
+                          <label className="flex min-w-0 items-center gap-2 cursor-pointer">
                             <input
                               type="checkbox"
                               checked={ctrl.enabled}
                               onChange={(e) => handleToggleVariable(v, e.target.checked)}
-                              className="mt-0.5 h-3.5 w-3.5 accent-violet-600 cursor-pointer shrink-0"
+                              className="h-3.5 w-3.5 shrink-0 accent-[#1A73E8] cursor-pointer"
                             />
-                            <div className="min-w-0">
-                              <div className="flex items-center gap-1.5">
-                                <span className="text-xs font-semibold text-slate-900 truncate">
-                                  {v.label}
-                                </span>
-                                <span className="font-mono text-[10px] font-semibold uppercase text-slate-400">
-                                  {v.isDynamic ? 'DYN' : 'STAT'}
-                                </span>
-                              </div>
-                              <div className="font-mono text-[11px] text-slate-500 tabular-nums">
-                                Target: {destVal.toFixed(v.decimals)} {v.unit}
-                              </div>
-                            </div>
-                          </label>
-                          <div className="text-right font-mono text-[11px] tabular-nums shrink-0">
-                            <span className="font-semibold text-violet-700">
-                              w={ctrl.weight.toFixed(2)}
-                            </span>{' '}
-                            <span className="text-slate-400">({normPct.toFixed(1)}%)</span>
-                          </div>
-                        </div>
-
-                        {/* Weight Slider */}
-                        <div className="space-y-1">
-                          <div className="flex justify-between text-[11px] text-slate-600">
-                            <span>Priority Weight</span>
-                            <span className="font-mono tabular-nums">{ctrl.weight.toFixed(2)}</span>
-                          </div>
-                          <input
-                            type="range"
-                            min={0}
-                            max={0.4}
-                            step={0.01}
-                            value={ctrl.weight}
-                            onChange={(e) => handleWeightChange(v, Number(e.target.value))}
-                            aria-label={`${v.label} priority weight`}
-                            style={
-                              {
-                                '--slider-pct': `${((ctrl.weight / 0.4) * 100).toFixed(1)}%`,
-                              } as React.CSSProperties
-                            }
-                            className="analocs-slider"
-                          />
-                        </div>
-
-                        {/* Minimum Threshold Slider */}
-                        <div className="space-y-1">
-                          <div className="flex justify-between text-[11px] text-slate-600">
-                            <span>Min Threshold</span>
-                            <span className="font-mono text-[#c84336] tabular-nums">
-                              {ctrl.minThreshold}%
+                            <span className="truncate text-[11px] font-semibold text-slate-900">
+                              {v.label}
                             </span>
+                            <span className={`shrink-0 rounded px-1 py-0.5 font-mono text-[9px] font-semibold ${
+                              v.isDynamic ? 'bg-violet-50 text-violet-700' : 'bg-slate-100 text-slate-600'
+                            }`}>
+                              {v.isDynamic ? 'DYN' : 'STAT'}
+                            </span>
+                            <span className="truncate font-mono text-[10px] text-slate-500 tabular-nums">
+                              Target: {destVal.toFixed(v.decimals)}
+                              {v.unit ? ` ${v.unit}` : ''}
+                            </span>
+                          </label>
+                          <div className="shrink-0 text-right font-mono text-[10px] tabular-nums">
+                            <span className="font-semibold text-violet-700">
+                              w = {ctrl.weight.toFixed(2)}
+                            </span>{' '}
+                            <span className="text-slate-500">({normPct.toFixed(1)}%)</span>
                           </div>
-                          <input
-                            type="range"
-                            min={0}
-                            max={95}
-                            step={5}
-                            value={ctrl.minThreshold}
-                            onChange={(e) => handleThresholdChange(v, Number(e.target.value))}
-                            aria-label={`${v.label} minimum threshold`}
-                            style={
-                              {
-                                '--slider-pct': `${((ctrl.minThreshold / 95) * 100).toFixed(1)}%`,
-                              } as React.CSSProperties
-                            }
-                            className="analocs-slider slider-salmon"
-                          />
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-4">
+                          <div className="min-w-0 space-y-1">
+                            <div className="flex justify-between gap-2 text-[10px] text-slate-600">
+                              <span className="truncate">Priority Weight</span>
+                              <span className="shrink-0 font-mono tabular-nums">
+                                {ctrl.weight.toFixed(2)}
+                              </span>
+                            </div>
+                            <input
+                              type="range"
+                              min={0}
+                              max={0.4}
+                              step={0.01}
+                              value={ctrl.weight}
+                              onChange={(e) => handleWeightChange(v, Number(e.target.value))}
+                              aria-label={`${v.label} priority weight`}
+                              style={
+                                {
+                                  '--slider-pct': `${((ctrl.weight / 0.4) * 100).toFixed(1)}%`,
+                                } as React.CSSProperties
+                              }
+                              className="analocs-slider"
+                            />
+                          </div>
+                          <div className="min-w-0 space-y-1">
+                            <div className="flex justify-between gap-2 text-[10px] text-slate-600">
+                              <span className="truncate">Min Threshold</span>
+                              <span className="shrink-0 font-mono text-[#007B83] tabular-nums">
+                                {ctrl.minThreshold}%
+                              </span>
+                            </div>
+                            <input
+                              type="range"
+                              min={0}
+                              max={95}
+                              step={5}
+                              value={ctrl.minThreshold}
+                              onChange={(e) => handleThresholdChange(v, Number(e.target.value))}
+                              aria-label={`${v.label} minimum threshold`}
+                              style={
+                                {
+                                  '--slider-pct': `${((ctrl.minThreshold / 95) * 100).toFixed(1)}%`,
+                                } as React.CSSProperties
+                              }
+                              className="analocs-slider slider-teal"
+                            />
+                          </div>
                         </div>
                       </div>
                     );
@@ -949,7 +948,7 @@ export const ComparativeDashboard: React.FC<ComparativeDashboardProps> = ({
               <button
                 type="button"
                 onClick={handleRunSearch}
-                className="flex w-full items-center justify-center gap-2 rounded-md bg-violet-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-violet-700 cursor-pointer"
+                className="flex w-full items-center justify-center gap-2 rounded-md bg-[#1A73E8] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1557B0] cursor-pointer"
               >
                 <Play className="h-3.5 w-3.5 fill-current" />
                 Run / Recalculate 4D Search
@@ -1060,7 +1059,7 @@ export const ComparativeDashboard: React.FC<ComparativeDashboardProps> = ({
               </span>
               {activeEvaluatedEarth?.isDirectAnalog && (
                 <span className="shrink-0 rounded bg-violet-100 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-violet-800">
-                  ★ Direct
+                  Direct
                 </span>
               )}
             </div>
@@ -1069,8 +1068,8 @@ export const ComparativeDashboard: React.FC<ComparativeDashboardProps> = ({
                 <span
                   className={
                     activeEvaluatedEarth.status === 'meets'
-                      ? 'font-semibold text-violet-700'
-                      : 'font-semibold text-[#c84336]'
+                      ? 'inline-flex rounded bg-[#E6F4EA] px-1.5 py-0.5 font-semibold text-[#137333]'
+                      : 'inline-flex rounded bg-[#FEF7E0] px-1.5 py-0.5 font-semibold text-[#B06000]'
                   }
                 >
                   {activeEvaluatedEarth.bestWindow.weightedSimilarityPct.toFixed(1)}% Weighted
@@ -1110,8 +1109,8 @@ export const ComparativeDashboard: React.FC<ComparativeDashboardProps> = ({
                 <span
                   className={
                     activeEvaluatedEarth.status === 'meets'
-                      ? 'text-violet-700'
-                      : 'text-[#c84336]'
+                      ? 'inline-flex rounded bg-[#E6F4EA] px-1.5 py-0.5 text-[#137333]'
+                      : 'inline-flex rounded bg-[#FEF7E0] px-1.5 py-0.5 text-[#B06000]'
                   }
                 >
                   {activeEvaluatedEarth.status === 'meets'
@@ -1213,14 +1212,13 @@ export const ComparativeDashboard: React.FC<ComparativeDashboardProps> = ({
                               className="inline-flex items-center gap-0.5 rounded bg-violet-100 px-1.5 py-0.5 font-mono text-[9.5px] font-semibold text-violet-800 shrink-0"
                               title="Curated direct analog for the active planetary site"
                             >
-                              <Star className="h-2.5 w-2.5 fill-violet-700 text-violet-700" />
                               Direct
                             </span>
                           )}
                         </div>
                         <span
                           className={`font-mono text-xs font-bold tabular-nums shrink-0 ${
-                            item.status === 'meets' ? 'text-violet-700' : 'text-[#c84336]'
+                            item.status === 'meets' ? 'text-[#137333]' : 'text-[#B06000]'
                           }`}
                         >
                           {item.bestWindow.weightedSimilarityPct.toFixed(1)}%
@@ -1231,10 +1229,18 @@ export const ComparativeDashboard: React.FC<ComparativeDashboardProps> = ({
                           {item.region.country} · {item.region.geologicalCategory}
                         </span>
                         <span>
-                          {item.status === 'meets' ? '● Pass' : '▲ Below'} ·{' '}
+                          <span
+                            className={`rounded px-1.5 py-0.5 font-sans text-[10px] font-medium ${
+                              item.status === 'meets'
+                                ? 'bg-[#E6F4EA] text-[#137333]'
+                                : 'bg-[#FEF7E0] text-[#B06000]'
+                            }`}
+                          >
+                            {item.status === 'meets' ? 'Meets' : 'Below'}
+                          </span>
                           {item.longestSeasonDays > 0
-                            ? `${item.longestSeasonDays}d season · `
-                            : ''}
+                            ? ` · ${item.longestSeasonDays}d season · `
+                            : ' · '}
                           {item.bestWindow.earthWindowLabel}
                         </span>
                       </div>
@@ -1278,7 +1284,7 @@ export const ComparativeDashboard: React.FC<ComparativeDashboardProps> = ({
                   </h2>
                   {activeEvaluatedEarth.isDirectAnalog && (
                     <span className="rounded bg-violet-100 px-2 py-0.5 font-mono text-[11px] font-semibold text-violet-800">
-                      ★ Direct Target Analog
+                      Direct Target Analog
                     </span>
                   )}
                 </div>
@@ -1339,8 +1345,8 @@ export const ComparativeDashboard: React.FC<ComparativeDashboardProps> = ({
                               !ev.enabled
                                 ? 'text-slate-400'
                                 : ev.passesThreshold
-                                  ? 'text-violet-700'
-                                  : 'text-[#c84336]'
+                                  ? 'text-[#137333]'
+                                  : 'text-[#B06000]'
                             }`}
                           >
                             {ev.similarityPct.toFixed(1)}%
@@ -1354,8 +1360,8 @@ export const ComparativeDashboard: React.FC<ComparativeDashboardProps> = ({
                               !ev.enabled
                                 ? 'bg-slate-400'
                                 : ev.passesThreshold
-                                  ? 'bg-violet-600'
-                                  : 'bg-[#fa8072]'
+                                  ? 'bg-[#137333]'
+                                  : 'bg-[#B06000]'
                             }`}
                             style={{ width: `${Math.min(100, Math.max(0, ev.similarityPct))}%` }}
                           />
@@ -1404,7 +1410,7 @@ export const ComparativeDashboard: React.FC<ComparativeDashboardProps> = ({
                   </div>
 
                   {activeEvaluatedEarth.compatibleSeasons.length === 0 ? (
-                    <div className="rounded-lg border border-[#fa8072]/50 bg-[#fa8072]/10 p-4 text-xs text-[#9c3024]">
+                    <div className="rounded-lg border border-[#F9E7B5] bg-[#FEF7E0] p-4 text-xs text-[#B06000]">
                       No 365-day terrestrial season simultaneously satisfies every active minimum
                       threshold and the {windowTolerancePct}% window-day tolerance. Relax a strict
                       threshold or lower Window Day Tolerance to unlock compatible seasons.
@@ -1509,8 +1515,8 @@ export const ComparativeDashboard: React.FC<ComparativeDashboardProps> = ({
                               <span
                                 className={
                                   w.passesAllThresholds
-                                    ? 'font-semibold text-violet-700'
-                                    : 'font-semibold text-[#c84336]'
+                                    ? 'font-semibold text-[#137333]'
+                                    : 'font-semibold text-[#B06000]'
                                 }
                               >
                                 {w.passesAllThresholds ? '● Meets' : '▲ Below'}
@@ -1577,8 +1583,8 @@ export const ComparativeDashboard: React.FC<ComparativeDashboardProps> = ({
                               !ev.enabled
                                 ? 'text-slate-400'
                                 : ev.passesThreshold
-                                  ? 'text-violet-700'
-                                  : 'text-[#c84336]'
+                                  ? 'text-[#137333]'
+                                  : 'text-[#B06000]'
                             }
                           >
                             {!ev.enabled ? '○ ' : ev.passesThreshold ? '● ' : '▲ '}
@@ -1688,9 +1694,9 @@ export const ComparativeDashboard: React.FC<ComparativeDashboardProps> = ({
                       </p>
                     </div>
 
-                    <div className="rounded-lg border border-[#fa8072]/50 bg-[#fa8072]/10 p-4 space-y-2">
-                      <div className="flex items-center gap-2 text-xs font-semibold text-[#9c3024]">
-                        <AlertTriangle className="h-4 w-4 text-[#c84336]" />
+                    <div className="rounded-lg border border-[#F9E7B5] bg-[#FEF7E0] p-4 space-y-2">
+                      <div className="flex items-center gap-2 text-xs font-semibold text-[#B06000]">
+                        <AlertTriangle className="h-4 w-4 text-[#B06000]" />
                         Warnings: Where the Physical Analogy Breaks
                       </div>
                       <ul className="list-disc space-y-1.5 pl-4 text-xs text-slate-700">

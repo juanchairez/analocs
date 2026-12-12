@@ -422,34 +422,28 @@ export default function App() {
     planetarySites.find((s) => s.id === selectedSiteId) ??
     planetarySites.find((s) => s.body === selectedBody) ??
     planetarySites[0];
-  const dataSourceLabel = databaseLoading
-    ? 'Loading NASA dataset…'
-    : databaseLoadWarning
-      ? 'NASA export unavailable · built-in catalog'
-      : dbStatus.mode === 'builtin'
-        ? 'Built-in reference catalog'
-        : `${dbStatus.moonCount} Moon · ${dbStatus.marsCount} Mars · ${dbStatus.earthCount} Earth`;
+  const datasetCountsLabel = `${dbStatus.moonCount} Moon · ${dbStatus.marsCount} Mars · ${dbStatus.earthCount} Earth`;
+  const datasetStatusLabel = databaseLoading
+    ? 'Loading NASA dataset'
+    : databaseLoadWarning ?? dbStatus.label;
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-900">
-      {/* Strict 3-Zone Top Bar Contract */}
-      <header className="sticky top-0 z-40 flex h-[57px] items-center justify-between gap-8 border-b border-slate-200 bg-white px-6">
-        {/* Zone 1: Single text element wordmark */}
+    <div className="min-h-screen bg-[#F8F9FA] text-[#202124]">
+      <header className="sticky top-0 z-40 flex h-14 items-center justify-between gap-4 border-b border-[#DADCE0] bg-white px-4 md:px-6">
         <button
           type="button"
           onClick={() => setStage('select-body')}
-          className="text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer"
+          className="shrink-0 cursor-pointer whitespace-nowrap text-lg font-bold tracking-tight text-[#202124]"
         >
           analocs
         </button>
 
-        {/* Zone 2: 4 clean single-line text navigation links */}
-        <nav className="hidden md:flex items-center gap-6 text-xs font-medium text-slate-600">
+        <nav className="hidden h-full items-center gap-5 text-xs font-medium text-[#5F6368] md:flex">
           <button
             type="button"
             onClick={() => setStage('select-body')}
-            className={`transition-colors hover:text-slate-900 whitespace-nowrap shrink-0 cursor-pointer ${
-              stage === 'select-body' ? 'font-semibold text-violet-700 underline underline-offset-8' : ''
+            className={`h-full shrink-0 cursor-pointer whitespace-nowrap border-b-2 transition-colors hover:text-[#202124] ${
+              stage === 'select-body' ? 'border-[#1A73E8] font-semibold text-[#1A73E8]' : 'border-transparent'
             }`}
           >
             Planetary View
@@ -457,8 +451,8 @@ export default function App() {
           <button
             type="button"
             onClick={() => setStage('explore-body')}
-            className={`transition-colors hover:text-slate-900 whitespace-nowrap shrink-0 cursor-pointer ${
-              stage === 'explore-body' ? 'font-semibold text-violet-700 underline underline-offset-8' : ''
+            className={`h-full shrink-0 cursor-pointer whitespace-nowrap border-b-2 transition-colors hover:text-[#202124] ${
+              stage === 'explore-body' ? 'border-[#1A73E8] font-semibold text-[#1A73E8]' : 'border-transparent'
             }`}
           >
             3D Locations
@@ -466,8 +460,8 @@ export default function App() {
           <button
             type="button"
             onClick={() => setStage('dashboard')}
-            className={`transition-colors hover:text-slate-900 whitespace-nowrap shrink-0 cursor-pointer ${
-              stage === 'dashboard' ? 'font-semibold text-violet-700 underline underline-offset-8' : ''
+            className={`h-full shrink-0 cursor-pointer whitespace-nowrap border-b-2 transition-colors hover:text-[#202124] ${
+              stage === 'dashboard' ? 'border-[#1A73E8] font-semibold text-[#1A73E8]' : 'border-transparent'
             }`}
           >
             Comparative Dashboard
@@ -475,22 +469,21 @@ export default function App() {
           <button
             type="button"
             onClick={() => setStage('database')}
-            className={`transition-colors hover:text-slate-900 whitespace-nowrap shrink-0 cursor-pointer ${
-              stage === 'database' ? 'font-semibold text-violet-700 underline underline-offset-8' : ''
+            className={`h-full shrink-0 cursor-pointer whitespace-nowrap border-b-2 transition-colors hover:text-[#202124] ${
+              stage === 'database' ? 'border-[#1A73E8] font-semibold text-[#1A73E8]' : 'border-transparent'
             }`}
           >
             Analog Database
           </button>
         </nav>
 
-        {/* Zone 3: 1 primary action */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex shrink-0 items-center gap-2">
           <div
             role="status"
             aria-live="polite"
-            aria-label={dataSourceLabel}
-            title={databaseLoadWarning ?? dbStatus.label}
-            className="inline-flex max-w-[190px] items-center gap-1.5 rounded-md border border-slate-200 bg-slate-50 px-2 py-1.5 text-[10px] font-medium text-slate-600 sm:max-w-[240px] sm:px-2.5"
+            aria-label={`${datasetCountsLabel} · ${datasetStatusLabel}`}
+            title={datasetStatusLabel}
+            className="inline-flex items-center gap-1.5 rounded-md bg-[#F1F3F4] px-2.5 py-1.5 text-[10px] font-medium text-[#5F6368]"
           >
             <span
               aria-hidden="true"
@@ -504,12 +497,12 @@ export default function App() {
                       : 'bg-emerald-500'
               }`}
             />
-            <span className="hidden truncate sm:inline">{dataSourceLabel}</span>
+            <span className="hidden whitespace-nowrap sm:inline">{datasetCountsLabel}</span>
           </div>
           <button
             type="button"
             onClick={() => setImporterOpen(true)}
-            className="rounded-md bg-slate-900 px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-slate-800 whitespace-nowrap shrink-0 cursor-pointer"
+            className="shrink-0 cursor-pointer whitespace-nowrap rounded-md border border-[#DADCE0] bg-white px-3 py-1.5 text-xs font-semibold text-[#1A73E8] transition-colors hover:bg-[#E8F0FE]"
           >
             Import Dataset
           </button>
